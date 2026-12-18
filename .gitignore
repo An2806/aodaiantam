@@ -8,6 +8,9 @@ out/
 # vercel
 .vercel
 
+# netlify
+.netlify
+
 # env files
 .env*
 
