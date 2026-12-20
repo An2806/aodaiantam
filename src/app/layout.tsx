@@ -9,6 +9,7 @@ import { getSiteBaseUrl } from '@/lib/seo';
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
   weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
   variable: '--font-sans',
 });
 
@@ -16,6 +17,7 @@ const playfairDisplay = Playfair_Display({
   subsets: ['latin', 'vietnamese'],
   weight: ['500', '600', '700'],
   style: ['normal', 'italic'],
+  display: 'swap',
   variable: '--font-serif',
 });
 
@@ -63,6 +65,11 @@ export const metadata: Metadata = {
     icon: '/icon.svg',
     apple: '/icon.svg',
   },
+  alternates: {
+    types: {
+      'application/rss+xml': '/feed.xml',
+    },
+  },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -81,6 +88,14 @@ export default function RootLayout({
 
   return (
     <html lang="vi" className={`${beVietnamPro.variable} ${playfairDisplay.variable}`}>
+      <head>
+        <link
+          rel="preconnect"
+          href="https://jwujgsjpslxrxnhlvffh.supabase.co"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://jwujgsjpslxrxnhlvffh.supabase.co" />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-[#1f2414]">
         {gaId && (
           <>

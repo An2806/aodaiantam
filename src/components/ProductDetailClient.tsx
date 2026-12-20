@@ -120,7 +120,7 @@ export function ProductDetailClient({
   return (
     <div className="mx-auto max-w-[1220px] px-5 py-8 space-y-14">
       {/* Breadcrumb */}
-      <nav className="text-xs text-[#7f856f] flex flex-wrap items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#7f856f] flex flex-wrap items-center gap-1.5">
         <Link href="/" className="hover:text-[#8c6d00]">
           Trang chủ
         </Link>

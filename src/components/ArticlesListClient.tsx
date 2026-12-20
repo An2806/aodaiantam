@@ -54,7 +54,7 @@ export function ArticlesListClient({
     <div className="mx-auto max-w-[1220px] px-5 py-8 space-y-8">
       {/* Breadcrumb & Header */}
       <div className="space-y-2">
-        <nav className="text-xs text-[#7f856f] flex items-center gap-1.5">
+        <nav aria-label="Breadcrumb" className="text-xs text-[#7f856f] flex items-center gap-1.5">
           <Link href="/" className="hover:text-[#8c6d00]">
             Trang chủ
           </Link>
@@ -82,9 +82,8 @@ export function ArticlesListClient({
       {/* Category Filter Pills & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-[#eee49b] bg-[#fefff5] p-4">
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('all')}
+          <Link
+            href="/bai-viet"
             className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
               selectedCategory === 'all'
                 ? 'border-[#1f2414] bg-[#f4d618] text-[#1f2414]'
@@ -92,12 +91,11 @@ export function ArticlesListClient({
             }`}
           >
             Tất cả ({articles.length})
-          </button>
+          </Link>
           {categories.map((cat) => (
-            <button
+            <Link
               key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.slug)}
+              href={`/bai-viet/chuyen-muc/${cat.slug}`}
               className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 selectedCategory === cat.slug
                   ? 'border-[#1f2414] bg-[#f4d618] text-[#1f2414]'
@@ -105,7 +103,7 @@ export function ArticlesListClient({
               }`}
             >
               {cat.name}
-            </button>
+            </Link>
           ))}
         </div>
 
@@ -141,6 +139,8 @@ export function ArticlesListClient({
             <img
               src={pinnedArticle.cover_image || '/images/hero-banner.jpg'}
               alt={pinnedArticle.title}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
             />
           </div>
@@ -199,6 +199,8 @@ export function ArticlesListClient({
                 <img
                   src={art.cover_image || '/images/hero-banner.jpg'}
                   alt={art.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                 />
               </div>

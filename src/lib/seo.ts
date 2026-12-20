@@ -61,3 +61,12 @@ export function countWordsFromHtml(html: string): number {
   if (!plain) return 0;
   return plain.split(/\s+/).filter(Boolean).length;
 }
+
+export function escapeXml(value: string): string {
+  return (value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
