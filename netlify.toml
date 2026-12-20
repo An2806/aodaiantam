@@ -4,3 +4,15 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from = "https://www.aodaiantam.ap.vn/*"
+  to = "https://aodaiantam.ap.vn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.aodaiantam.ap.vn/*"
+  to = "https://aodaiantam.ap.vn/:splat"
+  status = 301
+  force = true

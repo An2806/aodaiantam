@@ -21,7 +21,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const productCategories = await getProductCategories();
+  const [productCategories, products] = await Promise.all([
+    getProductCategories(),
+    getProducts(),
+  ]);
   const matched = productCategories.find((c) => c.slug === slug);
   if (!matched) {
     return { title: 'Chuyên mục không tồn tại' };
@@ -30,6 +33,9 @@ export async function generateMetadata({
     matched.description ||
     `Khám phá bộ sưu tập ${matched.name} thiết kế tinh tế, đa dạng màu sắc và kích cỡ tại Áo Dài An Tâm.`;
   const canonicalPath = `/san-pham/chuyen-muc/${matched.slug}`;
+  const firstProductImg =
+    products.find((p) => p.category_id === matched.id && p.images.length > 0)?.images[0] ||
+    '/images/hero-banner.jpg';
 
   return {
     title: matched.name,
@@ -41,7 +47,13 @@ export async function generateMetadata({
       url: canonicalPath,
       title: `${matched.name} | Áo Dài An Tâm`,
       description,
-      images: [{ url: '/images/hero-banner.jpg', alt: matched.name }],
+      images: [{ url: firstProductImg, alt: matched.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${matched.name} | Áo Dài An Tâm`,
+      description,
+      images: [firstProductImg],
     },
   };
 }
@@ -67,17 +79,38 @@ export default async function ProductCategoryPage({
   }
 
   const baseUrl = getSiteBaseUrl();
+  const categoryProducts = products.filter((p) => p.category_id === matched.id);
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
-      { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${baseUrl}/san-pham` },
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 3,
+        '@type': 'CollectionPage',
         name: matched.name,
-        item: `${baseUrl}/san-pham/chuyen-muc/${matched.slug}`,
+        description: matched.description || undefined,
+        url: `${baseUrl}/san-pham/chuyen-muc/${matched.slug}`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: categoryProducts.length,
+          itemListElement: categoryProducts.slice(0, 20).map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/san-pham/${p.slug}`,
+            name: p.name,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${baseUrl}/san-pham` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: matched.name,
+            item: `${baseUrl}/san-pham/chuyen-muc/${matched.slug}`,
+          },
+        ],
       },
     ],
   };

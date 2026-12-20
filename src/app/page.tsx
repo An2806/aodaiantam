@@ -71,6 +71,7 @@ export default async function HomePage() {
         }));
   const previewColors = configuredColors.slice(0, 6);
   const baseUrl = getSiteBaseUrl();
+  const cleanPhone = settings.phone.replace(/\D/g, '');
 
   const storeJsonLd = {
     '@context': 'https://schema.org',
@@ -87,6 +88,14 @@ export default async function HomePage() {
           streetAddress: settings.address,
           addressLocality: 'Hà Nội',
           addressCountry: 'VN',
+        },
+        areaServed: 'VN',
+        ...(cleanPhone ? { sameAs: [`https://zalo.me/${cleanPhone}`] } : {}),
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: settings.phone,
+          contactType: 'customer service',
+          availableLanguage: 'Vietnamese',
         },
         openingHours: settings.opening_hours,
         priceRange: '₫₫',
@@ -204,6 +213,8 @@ export default async function HomePage() {
                 <img
                   src={settings.hero_image || '/images/hero-banner.jpg'}
                   alt={settings.brand_name}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[4/4.8] w-full rounded-2xl object-cover object-top"
                 />
                 <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-[#eee49b] bg-white/95 backdrop-blur-sm p-3.5 shadow-md flex items-center gap-3">
@@ -518,6 +529,8 @@ export default async function HomePage() {
                       <img
                         src={art.cover_image || '/images/hero-banner.jpg'}
                         alt={art.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                       />
                     </div>

@@ -7,6 +7,7 @@ import {
   getProductCategories,
   getSiteSettings,
 } from '@/lib/data';
+import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ContactFormClient } from '@/components/ContactFormClient';
@@ -18,6 +19,15 @@ export const metadata: Metadata = {
   description:
     'Liên hệ Áo Dài An Tâm qua Hotline/Zalo 0972 636 759 hoặc gửi tin nhắn trực tuyến để được tư vấn chọn màu, chọn size chuẩn xác và giao hàng toàn quốc.',
   alternates: { canonical: '/lien-he' },
+  openGraph: {
+    type: 'website',
+    locale: 'vi_VN',
+    url: '/lien-he',
+    title: 'Liên Hệ Tư Vấn | Áo Dài An Tâm',
+    description:
+      'Liên hệ Áo Dài An Tâm qua Hotline/Zalo 0972 636 759 để được tư vấn chọn màu, chọn size áo dài chuẩn xác.',
+    images: [{ url: '/images/hero-banner.jpg', alt: 'Liên hệ Áo Dài An Tâm' }],
+  },
 };
 
 export default async function ContactPage({
@@ -35,9 +45,31 @@ export default async function ContactPage({
   const hasValidMap =
     typeof settings.map_embed_url === 'string' &&
     settings.map_embed_url.startsWith('https://');
+  const baseUrl = getSiteBaseUrl();
+  const contactJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        name: `Liên Hệ ${settings.brand_name}`,
+        url: `${baseUrl}/lien-he`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Liên hệ', item: `${baseUrl}/lien-he` },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(contactJsonLd) }}
+      />
       <SiteHeader
         settings={settings}
         productCategories={productCategories}

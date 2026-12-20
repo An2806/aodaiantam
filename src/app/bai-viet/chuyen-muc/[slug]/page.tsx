@@ -64,17 +64,38 @@ export default async function ArticleCategoryPage({
   }
 
   const baseUrl = getSiteBaseUrl();
+  const categoryArticles = articles.filter((a) => a.category_id === matched.id);
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
-      { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${baseUrl}/bai-viet` },
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 3,
-        name: matched.name,
-        item: `${baseUrl}/bai-viet/chuyen-muc/${matched.slug}`,
+        '@type': 'CollectionPage',
+        name: `${matched.name} — Cẩm Nang Áo Dài`,
+        description: matched.description || undefined,
+        url: `${baseUrl}/bai-viet/chuyen-muc/${matched.slug}`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: categoryArticles.length,
+          itemListElement: categoryArticles.slice(0, 20).map((a, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/bai-viet/${a.slug}`,
+            name: a.title,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${baseUrl}/bai-viet` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: matched.name,
+            item: `${baseUrl}/bai-viet/chuyen-muc/${matched.slug}`,
+          },
+        ],
       },
     ],
   };

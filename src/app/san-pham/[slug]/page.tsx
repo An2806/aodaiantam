@@ -124,6 +124,7 @@ export default async function ProductDetailPage({
           '@type': 'Brand',
           name: settings.brand_name,
         },
+        ...(product.category ? { category: product.category.name } : {}),
         offers: {
           '@type': 'Offer',
           url: productUrl,
@@ -131,6 +132,10 @@ export default async function ProductDetailPage({
           price: product.price,
           availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
+          seller: {
+            '@type': 'Organization',
+            name: settings.brand_name,
+          },
         },
       },
       {

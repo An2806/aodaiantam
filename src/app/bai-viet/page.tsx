@@ -38,12 +38,31 @@ export default async function ArticlesPage() {
   ]);
 
   const baseUrl = getSiteBaseUrl();
-  const breadcrumbJsonLd = {
+  const blogJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
-      { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${baseUrl}/bai-viet` },
+    '@graph': [
+      {
+        '@type': 'Blog',
+        name: 'Tạp Chí & Cẩm Nang Phối Đồ Áo Dài | Áo Dài An Tâm',
+        url: `${baseUrl}/bai-viet`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: articles.length,
+          itemListElement: articles.slice(0, 20).map((a, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${baseUrl}/bai-viet/${a.slug}`,
+            name: a.title,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${baseUrl}/bai-viet` },
+        ],
+      },
     ],
   };
 
@@ -51,7 +70,7 @@ export default async function ArticlesPage() {
     <div className="min-h-screen flex flex-col bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(blogJsonLd) }}
       />
       <SiteHeader
         settings={settings}

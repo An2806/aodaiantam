@@ -10,6 +10,7 @@ export function formatDateVN(dateStr: string): string {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
+      timeZone: 'Asia/Ho_Chi_Minh',
     }).format(new Date(dateStr));
   } catch {
     return dateStr;
