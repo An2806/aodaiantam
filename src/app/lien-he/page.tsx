@@ -7,7 +7,12 @@ import {
   getProductCategories,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
+import {
+  buildOpeningHoursSpec,
+  getSiteBaseUrl,
+  safeJsonLd,
+  toAbsoluteUrl,
+} from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ContactFormClient } from '@/components/ContactFormClient';
@@ -27,6 +32,13 @@ export const metadata: Metadata = {
     description:
       'Liên hệ Áo Dài An Tâm qua Hotline/Zalo 0972 636 759 để được tư vấn chọn màu, chọn size áo dài chuẩn xác.',
     images: [{ url: '/images/hero-banner.jpg', alt: 'Liên hệ Áo Dài An Tâm' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Liên Hệ Tư Vấn | Áo Dài An Tâm',
+    description:
+      'Liên hệ Áo Dài An Tâm qua Hotline/Zalo 0972 636 759 để được tư vấn chọn màu, chọn size áo dài chuẩn xác.',
+    images: ['/images/hero-banner.jpg'],
   },
 };
 
@@ -53,6 +65,19 @@ export default async function ContactPage({
         '@type': 'ContactPage',
         name: `Liên Hệ ${settings.brand_name}`,
         url: `${baseUrl}/lien-he`,
+        mainEntity: {
+          '@type': 'ClothingStore',
+          name: settings.brand_name,
+          telephone: settings.phone,
+          image: toAbsoluteUrl(settings.hero_image || '/images/hero-banner.jpg'),
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: settings.address,
+            addressLocality: 'Hà Nội',
+            addressCountry: 'VN',
+          },
+          openingHoursSpecification: buildOpeningHoursSpec(settings.opening_hours),
+        },
       },
       {
         '@type': 'BreadcrumbList',

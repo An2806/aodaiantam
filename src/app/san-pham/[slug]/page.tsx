@@ -1,16 +1,25 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   getActiveCoupons,
   getArticleCategories,
+  getArticles,
   getProductBySlug,
   getProductCategories,
   getProducts,
   getProductsByIds,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
+import { COLOR_META } from '@/types/database';
+import { formatDateVN } from '@/lib/format';
+import {
+  getPriceValidUntilDate,
+  getSiteBaseUrl,
+  safeJsonLd,
+  toAbsoluteUrl,
+} from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductDetailClient } from '@/components/ProductDetailClient';
@@ -19,10 +28,12 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ color?: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const [{ slug }, { color }] = await Promise.all([params, searchParams]);
   const product = await getProductBySlug(slug);
   if (!product) {
     return { title: 'Sản phẩm không tồn tại' };
@@ -35,6 +46,12 @@ export async function generateMetadata({
     title: product.name,
     description,
     alternates: { canonical: canonicalPath },
+    ...(color ? { robots: { index: false, follow: true } } : {}),
+    other: {
+      'product:price:amount': String(product.price),
+      'product:price:currency': 'VND',
+      'product:availability': 'in stock',
+    },
     openGraph: {
       type: 'website',
       locale: 'vi_VN',
@@ -62,7 +79,7 @@ export default async function ProductDetailPage({
   searchParams: Promise<{ color?: string }>;
 }) {
   const [{ slug }, { color }] = await Promise.all([params, searchParams]);
-  const [settings, productCategories, articleCategories, product, allProducts, coupons] =
+  const [settings, productCategories, articleCategories, product, allProducts, coupons, allArticles] =
     await Promise.all([
       getSiteSettings(),
       getProductCategories(),
@@ -70,6 +87,7 @@ export default async function ProductDetailPage({
       getProductBySlug(slug),
       getProducts(),
       getActiveCoupons(),
+      getArticles(),
     ]);
 
   if (!product) {
@@ -90,6 +108,21 @@ export default async function ProductDetailPage({
   const relatedProducts = allProducts
     .filter((p) => p.id !== product.id && p.category_id === product.category_id)
     .slice(0, 4);
+
+  const relatedArticles = allArticles
+    .filter((a) => a.related_product_ids?.includes(product.id))
+    .concat(allArticles.filter((a) => !a.related_product_ids?.includes(product.id)))
+    .slice(0, 3);
+
+  const colorLabels = product.colors
+    .map((key) => {
+      const custom = settings.filter_config?.colors?.find((c) => c.key === key);
+      return custom?.label || COLOR_META[key]?.label || key;
+    })
+    .filter(Boolean);
+
+  const isFreeShip = product.price >= settings.free_ship_threshold;
+  const shippingFeeValue = isFreeShip ? 0 : settings.shipping_fee;
 
   const baseUrl = getSiteBaseUrl();
   const productUrl = `${baseUrl}/san-pham/${product.slug}`;
@@ -125,16 +158,53 @@ export default async function ProductDetailPage({
           name: settings.brand_name,
         },
         ...(product.category ? { category: product.category.name } : {}),
+        ...(product.fabric ? { material: product.fabric } : {}),
+        ...(colorLabels.length > 0 ? { color: colorLabels.join(', ') } : {}),
         offers: {
           '@type': 'Offer',
           url: productUrl,
           priceCurrency: 'VND',
           price: product.price,
+          priceValidUntil: getPriceValidUntilDate(),
           availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
           seller: {
             '@type': 'Organization',
             name: settings.brand_name,
+          },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingRate: {
+              '@type': 'MonetaryAmount',
+              value: shippingFeeValue,
+              currency: 'VND',
+            },
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'VN',
+            },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 0,
+                maxValue: 1,
+                unitCode: 'DAY',
+              },
+              transitTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 1,
+                maxValue: 4,
+                unitCode: 'DAY',
+              },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'VN',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 7,
+            returnMethod: 'https://schema.org/ReturnByMail',
           },
         },
       },
@@ -168,6 +238,59 @@ export default async function ProductDetailPage({
           phone={settings.phone}
           phoneDisplay={settings.phone_display}
         />
+
+        {relatedArticles.length > 0 && (
+          <section className="mx-auto max-w-[1220px] px-5 pb-14">
+            <div className="border-t border-[#eee49b] pt-10 space-y-5">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#8c6d00]">
+                    Cẩm Nang Phối Đồ
+                  </span>
+                  <h2 className="mt-1 font-serif-display text-2xl font-bold text-[#1f2414]">
+                    Bài Viết Gợi Ý Cho Nàng
+                  </h2>
+                </div>
+                <Link
+                  href="/bai-viet"
+                  className="text-xs font-bold text-[#8c6d00] hover:underline"
+                >
+                  Xem tất cả bài viết →
+                </Link>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6">
+                {relatedArticles.map((art) => (
+                  <Link
+                    key={art.id}
+                    href={`/bai-viet/${art.slug}`}
+                    className="group overflow-hidden rounded-2xl border border-[#eee49b] bg-white flex flex-col hover:-translate-y-1 transition hover:shadow-md"
+                  >
+                    <div className="aspect-[16/10] overflow-hidden bg-[#fefff5]">
+                      <img
+                        src={art.cover_image || '/images/hero-banner.jpg'}
+                        alt={art.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col">
+                      <span className="text-[11px] font-bold text-[#8c6d00]">
+                        {art.category?.name || 'Cẩm nang'}
+                      </span>
+                      <h3 className="mt-1 font-serif-display text-base font-bold text-[#1f2414] group-hover:text-[#8c6d00] line-clamp-2">
+                        {art.title}
+                      </h3>
+                      <span className="mt-auto pt-3 text-xs text-[#7f856f]">
+                        {formatDateVN(art.published_at)} • {art.reading_minutes} phút đọc
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter
         settings={settings}

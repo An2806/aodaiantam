@@ -32,9 +32,9 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h4 className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
+          <p className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
             Chuyên Mục Sản Phẩm
-          </h4>
+          </p>
           <ul className="space-y-2 text-sm text-[#535844]">
             {productCategories.map((cat) => (
               <li key={cat.id}>
@@ -50,9 +50,9 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h4 className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
+          <p className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
             Chuyên Mục Bài Viết
-          </h4>
+          </p>
           <ul className="space-y-2 text-sm text-[#535844]">
             {articleCategories.map((cat) => (
               <li key={cat.id}>
@@ -68,9 +68,9 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h4 className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
+          <p className="font-bold text-sm uppercase tracking-wide text-[#8c6d00] mb-3">
             Thông Tin Liên Hệ
-          </h4>
+          </p>
           <ul className="space-y-2 text-sm text-[#535844]">
             <li>📍 {settings.address}</li>
             <li>
@@ -97,7 +97,7 @@ export function SiteFooter({
           <p>
             © 2026 {settings.brand_name} • {settings.address} • SĐT: {settings.phone}
           </p>
-          <Link href="/quan-tri" className="text-[#7f856f] hover:text-[#8c6d00]">
+          <Link href="/quan-tri" rel="nofollow" className="text-[#7f856f] hover:text-[#8c6d00]">
             Quản trị CMS &amp; Đăng nhập
           </Link>
         </div>

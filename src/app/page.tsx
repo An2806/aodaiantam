@@ -11,7 +11,12 @@ import {
 } from '@/lib/data';
 import { COLOR_META } from '@/types/database';
 import { formatDateVN, formatVND } from '@/lib/format';
-import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
+import {
+  buildOpeningHoursSpec,
+  getSiteBaseUrl,
+  safeJsonLd,
+  toAbsoluteUrl,
+} from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCard } from '@/components/ProductCard';
@@ -73,6 +78,31 @@ export default async function HomePage() {
   const baseUrl = getSiteBaseUrl();
   const cleanPhone = settings.phone.replace(/\D/g, '');
 
+  const freeShipText = formatVND(settings.free_ship_threshold);
+  const shipFeeText = formatVND(settings.shipping_fee);
+  const hasValidMap =
+    typeof settings.map_embed_url === 'string' &&
+    settings.map_embed_url.startsWith('https://');
+
+  const faqItems = [
+    {
+      question: `Áo Dài An Tâm có giao hàng toàn quốc và miễn phí ship không?`,
+      answer: `Có. ${settings.brand_name} nhận đặt hàng online và giao hàng toàn quốc. Đơn hàng từ ${freeShipText} được miễn phí vận chuyển; đơn dưới ${freeShipText} có phí ship đồng giá ${shipFeeText}.`,
+    },
+    {
+      question: `Làm sao để chọn đúng size áo dài khi đặt mua online?`,
+      answer: `Quý khách có thể đối chiếu chiều cao, cân nặng và số đo 3 vòng theo Bảng Size Tham Khảo (S, M, L, XL) hoặc gọi/nhắn Zalo ${settings.phone_display} để được tư vấn số đo miễn phí trước khi gửi hàng.`,
+    },
+    {
+      question: `Nếu mặc không vừa size thì có được hỗ trợ đổi size không?`,
+      answer: `Có. Shop hỗ trợ đổi size linh hoạt trong vòng 7 ngày kể từ khi nhận hàng với sản phẩm còn nguyên tem mác, chưa qua giặt ủi hoặc chỉnh sửa.`,
+    },
+    {
+      question: `Shop hỗ trợ những hình thức thanh toán nào?`,
+      answer: `Quý khách có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản ngân hàng qua mã VietQR tiện lợi, nhanh chóng.`,
+    },
+  ];
+
   const storeJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -82,6 +112,7 @@ export default async function HomePage() {
         description: settings.hero_desc,
         url: baseUrl,
         telephone: settings.phone,
+        logo: toAbsoluteUrl('/icon.svg'),
         image: toAbsoluteUrl(settings.hero_image || '/images/hero-banner.jpg'),
         address: {
           '@type': 'PostalAddress',
@@ -90,6 +121,7 @@ export default async function HomePage() {
           addressCountry: 'VN',
         },
         areaServed: 'VN',
+        ...(hasValidMap ? { hasMap: settings.map_embed_url } : {}),
         ...(cleanPhone ? { sameAs: [`https://zalo.me/${cleanPhone}`] } : {}),
         contactPoint: {
           '@type': 'ContactPoint',
@@ -97,7 +129,7 @@ export default async function HomePage() {
           contactType: 'customer service',
           availableLanguage: 'Vietnamese',
         },
-        openingHours: settings.opening_hours,
+        openingHoursSpecification: buildOpeningHoursSpec(settings.opening_hours),
         priceRange: '₫₫',
       },
       {
@@ -109,6 +141,17 @@ export default async function HomePage() {
           target: `${baseUrl}/san-pham?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       },
     ],
   };
@@ -560,7 +603,7 @@ export default async function HomePage() {
 
         {/* Customer Testimonials */}
         {settings.testimonials.length > 0 && (
-          <section className="py-14 bg-white">
+          <section className="py-14 bg-white border-b border-[#eee49b]">
             <div className="mx-auto max-w-[1220px] px-5">
               <div className="text-center mb-9">
                 <span className="text-xs font-bold uppercase tracking-widest text-[#8c6d00]">
@@ -594,6 +637,37 @@ export default async function HomePage() {
             </div>
           </section>
         )}
+
+        {/* FAQ Section for Users & Rich Results */}
+        <section className="py-14 bg-[#fefff5]">
+          <div className="mx-auto max-w-[1220px] px-5">
+            <div className="text-center mb-9">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#8c6d00]">
+                Giải Đáp Nhanh
+              </span>
+              <h2 className="mt-1 font-serif-display text-3xl font-bold text-[#1f2414]">
+                Câu Hỏi Thường Gặp
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-5">
+              {faqItems.map((item) => (
+                <details
+                  key={item.question}
+                  className="group rounded-2xl border border-[#eee49b] bg-white p-5 open:shadow-xs"
+                  open
+                >
+                  <summary className="cursor-pointer list-none font-serif-display text-base font-bold text-[#1f2414] flex items-start justify-between gap-3">
+                    <span>{item.question}</span>
+                    <span className="text-[#8c6d00] font-sans text-lg leading-none">+</span>
+                  </summary>
+                  <p className="mt-2.5 text-sm text-[#535844] leading-relaxed">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter

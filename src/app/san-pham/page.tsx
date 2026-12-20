@@ -39,6 +39,13 @@ export async function generateMetadata({
         'Khám phá bộ sưu tập áo dài cách tân, truyền thống, mẹ & bé, quần lụa và phụ kiện với bộ lọc theo màu sắc, kích cỡ và mức giá.',
       images: [{ url: '/images/hero-banner.jpg', alt: 'Sản phẩm Áo Dài An Tâm' }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Bộ Sưu Tập Sản Phẩm | Áo Dài An Tâm',
+      description:
+        'Khám phá bộ sưu tập áo dài cách tân, truyền thống, mẹ & bé, quần lụa và phụ kiện tại Áo Dài An Tâm.',
+      images: ['/images/hero-banner.jpg'],
+    },
   };
 }
 

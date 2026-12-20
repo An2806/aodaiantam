@@ -5,7 +5,7 @@ import {
   getProductCategories,
   getProducts,
 } from '@/lib/data';
-import { getSiteBaseUrl } from '@/lib/seo';
+import { getSiteBaseUrl, toAbsoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,6 +73,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: p.updated_at ? new Date(p.updated_at) : now,
     changeFrequency: 'weekly',
     priority: 0.8,
+    images: (p.images.length ? p.images : ['/images/hero-banner.jpg'])
+      .slice(0, 5)
+      .map(toAbsoluteUrl),
   }));
 
   const articleCatRoutes: MetadataRoute.Sitemap = articleCategories.map((c) => {
@@ -90,6 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: a.updated_at ? new Date(a.updated_at) : now,
     changeFrequency: 'monthly',
     priority: 0.7,
+    images: [toAbsoluteUrl(a.cover_image || '/images/hero-banner.jpg')],
   }));
 
   return [

@@ -151,6 +151,8 @@ export function ProductDetailClient({
             <img
               src={activeImage}
               alt={`${product.name} - góc ${activeImageIdx + 1}`}
+              fetchPriority="high"
+              decoding="async"
               onClick={() => setZoomLightboxOpen(true)}
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = '/images/hero-banner.jpg';

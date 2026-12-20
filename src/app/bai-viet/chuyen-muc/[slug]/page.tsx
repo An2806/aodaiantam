@@ -42,6 +42,12 @@ export async function generateMetadata({
       description,
       images: [{ url: '/images/blog-phoi-do.jpg', alt: matched.name }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${matched.name} | Áo Dài An Tâm`,
+      description,
+      images: ['/images/blog-phoi-do.jpg'],
+    },
   };
 }
 

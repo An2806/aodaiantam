@@ -40,9 +40,13 @@ export function ProductCard({
   };
 
   const activeColorLabel = getColorMeta(activeColor)?.label || activeColor;
+  const defaultColor = product.colors[0] || 'trang';
   const defaultSize = product.sizes.includes('M') ? 'M' : product.sizes[0] || 'M';
   const mainImage = product.images[0] || '/images/hero-banner.jpg';
-  const detailHref = `/san-pham/${product.slug}?color=${encodeURIComponent(activeColor)}`;
+  const detailHref =
+    highlightColor || activeColor !== defaultColor
+      ? `/san-pham/${product.slug}?color=${encodeURIComponent(activeColor)}`
+      : `/san-pham/${product.slug}`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#eee49b] bg-white shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(229,196,0,0.18)]">
@@ -54,6 +58,7 @@ export function ProductCard({
           src={mainImage}
           alt={product.name}
           loading="lazy"
+          decoding="async"
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).src = '/images/hero-banner.jpg';
           }}

@@ -12,7 +12,12 @@ import {
   getSiteSettings,
 } from '@/lib/data';
 import { formatDateVN, processArticleHtml } from '@/lib/format';
-import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
+import {
+  countWordsFromHtml,
+  getSiteBaseUrl,
+  safeJsonLd,
+  toAbsoluteUrl,
+} from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCard } from '@/components/ProductCard';
@@ -115,6 +120,10 @@ export default async function ArticleDetailPage({
         image: [toAbsoluteUrl(article.cover_image || '/images/hero-banner.jpg')],
         datePublished: article.published_at,
         dateModified: article.updated_at || article.published_at,
+        inLanguage: 'vi-VN',
+        ...(article.category?.name ? { articleSection: article.category.name } : {}),
+        ...(article.focus_keyword ? { keywords: article.focus_keyword } : {}),
+        wordCount: countWordsFromHtml(article.content_html || ''),
         author: {
           '@type': 'Person',
           name: article.author_name || settings.brand_name,
@@ -215,6 +224,8 @@ export default async function ArticleDetailPage({
             <img
               src={article.cover_image || '/images/hero-banner.jpg'}
               alt={article.title}
+              fetchPriority="high"
+              decoding="async"
               className="max-h-[520px] w-full object-cover object-top"
             />
           </div>

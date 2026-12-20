@@ -27,6 +27,13 @@ export const metadata: Metadata = {
       'Tổng hợp bí quyết chọn phom áo dài, gợi ý phối màu & phụ kiện và tin tức ưu đãi hàng tháng.',
     images: [{ url: '/images/blog-phoi-do.jpg', alt: 'Tạp Chí Áo Dài An Tâm' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tạp Chí & Cẩm Nang Áo Dài | Áo Dài An Tâm',
+    description:
+      'Tổng hợp bí quyết chọn phom áo dài, gợi ý phối màu & phụ kiện và tin tức ưu đãi hàng tháng.',
+    images: ['/images/blog-phoi-do.jpg'],
+  },
 };
 
 export default async function ArticlesPage() {
