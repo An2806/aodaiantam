@@ -28,7 +28,7 @@ export async function GET() {
       <pubDate>${pubDate}</pubDate>
       <description>${escapeXml(desc)}</description>
       ${art.category?.name ? `<category>${escapeXml(art.category.name)}</category>` : ''}
-      <enclosure url="${escapeXml(imageUrl)}" type="image/jpeg" />
+      <enclosure url="${escapeXml(imageUrl)}" length="0" type="image/jpeg" />
     </item>`;
     })
     .join('\n');
