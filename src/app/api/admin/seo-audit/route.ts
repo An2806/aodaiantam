@@ -79,10 +79,15 @@ export async function GET() {
   if (!process.env.NEXT_PUBLIC_SITE_URL) {
     configIssues.push('Chưa cấu hình NEXT_PUBLIC_SITE_URL (đang dùng mặc định)');
   }
-  if (!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
+  if (!(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-D33X7VQ41S').trim()) {
     configIssues.push('Chưa cấu hình NEXT_PUBLIC_GA_MEASUREMENT_ID (GA4 & Web Vitals)');
   }
-  if (!process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION) {
+  if (
+    !(
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      'hBzu0dDIhKe0LMBQQK1LaDUf-LHaoNRuP4wI8WA7obs'
+    ).trim()
+  ) {
     configIssues.push('Chưa cấu hình NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION (Search Console)');
   }
   if (!getIndexNowKey()) {

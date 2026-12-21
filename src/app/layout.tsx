@@ -87,7 +87,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const gaId = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-D33X7VQ41S').trim();
 
   return (
     <html lang="vi" className={`${beVietnamPro.variable} ${playfairDisplay.variable}`}>
