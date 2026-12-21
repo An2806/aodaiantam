@@ -7,7 +7,7 @@ import {
   getProductCategories,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
+import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ArticlesListClient } from '@/components/ArticlesListClient';
@@ -87,6 +87,7 @@ export default async function ArticleCategoryPage({
             position: idx + 1,
             url: `${baseUrl}/bai-viet/${a.slug}`,
             name: a.title,
+            image: toAbsoluteUrl(a.cover_image || '/images/hero-banner.jpg'),
           })),
         },
       },

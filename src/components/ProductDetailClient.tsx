@@ -190,6 +190,8 @@ export function ProductDetailClient({
                   <img
                     src={imgUrl}
                     alt={`${product.name} thumbnail ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </button>

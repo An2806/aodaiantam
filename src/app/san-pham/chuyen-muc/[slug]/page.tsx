@@ -8,7 +8,7 @@ import {
   getProducts,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
+import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCatalogClient } from '@/components/ProductCatalogClient';
@@ -96,6 +96,7 @@ export default async function ProductCategoryPage({
             position: idx + 1,
             url: `${baseUrl}/san-pham/${p.slug}`,
             name: p.name,
+            image: toAbsoluteUrl(p.images[0] || '/images/hero-banner.jpg'),
           })),
         },
       },

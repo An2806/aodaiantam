@@ -6,7 +6,7 @@ import {
   getProductCategories,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
+import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ArticlesListClient } from '@/components/ArticlesListClient';
@@ -51,6 +51,8 @@ export default async function ArticlesPage() {
       {
         '@type': 'Blog',
         name: 'Tạp Chí & Cẩm Nang Phối Đồ Áo Dài | Áo Dài An Tâm',
+        description:
+          'Bí quyết chọn phom áo dài tôn dáng, gợi ý phối màu và phụ kiện, tin tức ưu đãi hàng tháng tại Áo Dài An Tâm.',
         url: `${baseUrl}/bai-viet`,
         mainEntity: {
           '@type': 'ItemList',
@@ -60,6 +62,7 @@ export default async function ArticlesPage() {
             position: idx + 1,
             url: `${baseUrl}/bai-viet/${a.slug}`,
             name: a.title,
+            image: toAbsoluteUrl(a.cover_image || '/images/hero-banner.jpg'),
           })),
         },
       },

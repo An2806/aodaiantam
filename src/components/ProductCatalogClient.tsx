@@ -340,7 +340,7 @@ export function ProductCatalogClient({
   return (
     <div className="mx-auto max-w-[1220px] px-5 py-8 space-y-8">
       <div className="space-y-2">
-        <nav className="text-xs text-[#7f856f] flex items-center gap-1.5">
+        <nav aria-label="Breadcrumb" className="text-xs text-[#7f856f] flex items-center gap-1.5">
           <Link href="/" className="hover:text-[#8c6d00]">
             Trang chủ
           </Link>
@@ -365,6 +365,35 @@ export function ProductCatalogClient({
               'Khám phá áo dài cách tân, truyền thống, mẹ & bé, quần lụa và phụ kiện với bộ lọc theo màu sắc, kích cỡ và mức giá.'}
           </p>
         </div>
+
+        {/* Crawlable category links for SEO internal linking */}
+        {categories.length > 0 && (
+          <div className="flex flex-wrap gap-2 pt-2">
+            <Link
+              href="/san-pham"
+              className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+                selectedCategory === 'all'
+                  ? 'border-[#1f2414] bg-[#f4d618] text-[#1f2414]'
+                  : 'border-[#eee49b] bg-white text-[#535844] hover:bg-[#fffbe0]'
+              }`}
+            >
+              Tất cả
+            </Link>
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/san-pham/chuyen-muc/${cat.slug}`}
+                className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+                  selectedCategory === cat.slug
+                    ? 'border-[#1f2414] bg-[#f4d618] text-[#1f2414]'
+                    : 'border-[#eee49b] bg-white text-[#535844] hover:bg-[#fffbe0]'
+                }`}
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
 
       {coupons.length > 0 && <CouponStrip coupons={coupons} />}

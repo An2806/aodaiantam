@@ -148,6 +148,7 @@ export default async function ProductDetailPage({
       {
         '@type': 'Product',
         name: product.name,
+        url: productUrl,
         description: product.description || product.fabric,
         sku: product.slug,
         image: (product.images.length ? product.images : ['/images/hero-banner.jpg']).map(

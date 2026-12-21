@@ -7,7 +7,7 @@ import {
   getProducts,
   getSiteSettings,
 } from '@/lib/data';
-import { getSiteBaseUrl, safeJsonLd } from '@/lib/seo';
+import { getSiteBaseUrl, safeJsonLd, toAbsoluteUrl } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCatalogClient } from '@/components/ProductCatalogClient';
@@ -71,6 +71,8 @@ export default async function ProductsPage({
       {
         '@type': 'CollectionPage',
         name: 'Tất Cả Sản Phẩm Áo Dài An Tâm',
+        description:
+          'Bộ sưu tập áo dài cách tân, áo dài truyền thống, áo dài mẹ & bé, quần lụa ống suông và phụ kiện tại Áo Dài An Tâm.',
         url: `${baseUrl}/san-pham`,
         mainEntity: {
           '@type': 'ItemList',
@@ -80,6 +82,7 @@ export default async function ProductsPage({
             position: idx + 1,
             url: `${baseUrl}/san-pham/${p.slug}`,
             name: p.name,
+            image: toAbsoluteUrl(p.images[0] || '/images/hero-banner.jpg'),
           })),
         },
       },

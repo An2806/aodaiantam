@@ -121,6 +121,7 @@ export default async function ArticleDetailPage({
         datePublished: article.published_at,
         dateModified: article.updated_at || article.published_at,
         inLanguage: 'vi-VN',
+        isAccessibleForFree: true,
         ...(article.category?.name ? { articleSection: article.category.name } : {}),
         ...(article.focus_keyword ? { keywords: article.focus_keyword } : {}),
         wordCount: countWordsFromHtml(article.content_html || ''),
@@ -131,6 +132,7 @@ export default async function ArticleDetailPage({
         publisher: {
           '@type': 'Organization',
           name: settings.brand_name,
+          url: baseUrl,
           logo: {
             '@type': 'ImageObject',
             url: toAbsoluteUrl('/images/hero-banner.jpg'),
@@ -255,11 +257,41 @@ export default async function ArticleDetailPage({
             )}
 
             {/* Main Prose */}
-            <div className={headings.length > 0 ? 'lg:col-span-8' : 'lg:col-span-10 lg:col-start-2'}>
+            <div className={headings.length > 0 ? 'lg:col-span-8 space-y-8' : 'lg:col-span-10 lg:col-start-2 space-y-8'}>
               <div
                 className="article-prose"
                 dangerouslySetInnerHTML={{ __html: formattedHtml }}
               />
+
+              {/* E-E-A-T Author & Brand Expertise Box */}
+              <aside className="rounded-2xl border border-[#eee49b] bg-[#fefff5] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c6d00]">
+                    Biên tập &amp; Tư vấn chuyên môn
+                  </span>
+                  <p className="font-serif-display text-lg font-bold text-[#1f2414]">
+                    {article.author_name || settings.brand_name}
+                  </p>
+                  <p className="text-xs text-[#535844] leading-relaxed">
+                    Đội ngũ {settings.brand_name} ({settings.address}) — chuyên tư vấn chọn phom,
+                    chất liệu lụa và phối phụ kiện áo dài chuẩn dáng.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <Link
+                    href="/san-pham"
+                    className="rounded-full bg-[#f4d618] px-4 py-2 text-xs font-bold text-[#1f2414] hover:bg-[#e5c400] transition"
+                  >
+                    Xem Bộ Sưu Tập
+                  </Link>
+                  <Link
+                    href="/lien-he"
+                    className="rounded-full border border-[#eee49b] bg-white px-4 py-2 text-xs font-semibold text-[#1f2414] hover:bg-[#fffbe0] transition"
+                  >
+                    Tư Vấn Số Đo
+                  </Link>
+                </div>
+              </aside>
             </div>
           </div>
 
@@ -311,6 +343,8 @@ export default async function ArticleDetailPage({
                       <img
                         src={rel.cover_image || '/images/hero-banner.jpg'}
                         alt={rel.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                       />
                     </div>
