@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { CartItem, Coupon, Product } from '@/types/database';
 import { COLOR_META } from '@/types/database';
+import { trackAddToCart } from '@/lib/analytics';
 
 interface CartContextValue {
   items: CartItem[];
@@ -155,6 +156,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         },
       ];
     });
+    trackAddToCart(product, chosenSize, colorLabel, qty);
     showToast(`Đã thêm "${product.name}" (${colorLabel} • ${chosenSize}) vào giỏ hàng!`);
   };
 

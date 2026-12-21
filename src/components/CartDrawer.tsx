@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '@/components/CartProvider';
 import { formatVND } from '@/lib/format';
+import { trackBeginCheckout, trackContactClick, trackPurchase } from '@/lib/analytics';
 import type { Coupon, PaymentMethod, Product } from '@/types/database';
 
 interface CartDrawerProps {
@@ -297,6 +298,13 @@ export function CartDrawer({
         // ignore storage errors
       }
 
+      trackPurchase(
+        data.order_code,
+        items,
+        data.total_amount,
+        shippingFee,
+        couponDiscount > 0 ? appliedCoupon?.code : undefined
+      );
       clearCart();
       setShowCheckout(false);
       setNote('');
@@ -502,7 +510,11 @@ export function CartDrawer({
 
               <p className="text-xs text-[#7f856f]">
                 Áo Dài An Tâm đã lưu đơn hàng và sẽ sớm gọi xác nhận qua SĐT/Zalo{' '}
-                <a href={`tel:${phone}`} className="font-semibold text-[#8c6d00] underline">
+                <a
+                  href={`tel:${phone}`}
+                  onClick={() => trackContactClick('phone', 'cart_order_success')}
+                  className="font-semibold text-[#8c6d00] underline"
+                >
                   {phoneDisplay}
                 </a>
                 .
@@ -713,7 +725,14 @@ export function CartDrawer({
             {!showCheckout ? (
               <button
                 type="button"
-                onClick={() => setShowCheckout(true)}
+                onClick={() => {
+                  trackBeginCheckout(
+                    items,
+                    subtotal,
+                    couponDiscount > 0 ? appliedCoupon?.code : undefined
+                  );
+                  setShowCheckout(true);
+                }}
                 className="w-full rounded-full bg-[#f4d618] py-3 text-sm font-bold text-[#1f2414] shadow-sm hover:bg-[#e5c400] transition"
               >
                 Tiến Hành Đặt Hàng Online

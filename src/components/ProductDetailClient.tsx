@@ -22,6 +22,7 @@ import {
   type SizeGuideRow,
 } from '@/types/database';
 import { formatVND } from '@/lib/format';
+import { trackContactClick, trackViewItem } from '@/lib/analytics';
 import { useCart } from '@/components/CartProvider';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -70,6 +71,10 @@ export function ProductDetailClient({
   const [copiedCoupon, setCopiedCoupon] = useState<string | null>(null);
   const [calcHeight, setCalcHeight] = useState('158');
   const [calcWeight, setCalcWeight] = useState('50');
+
+  useEffect(() => {
+    trackViewItem(product);
+  }, [product]);
 
   useEffect(() => {
     if (!zoomLightboxOpen) return;
@@ -372,6 +377,7 @@ export function ProductDetailClient({
           <div className="flex flex-wrap items-center gap-3 text-xs text-[#535844]">
             <a
               href={`tel:${phone}`}
+              onClick={() => trackContactClick('phone', 'product_detail', product.name)}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#eee49b] bg-[#fefff5] px-3.5 py-1.5 font-semibold text-[#8c6d00] hover:bg-[#fffbe0]"
             >
               <Phone className="h-3.5 w-3.5" />
@@ -381,6 +387,7 @@ export function ProductDetailClient({
               href={`https://zalo.me/${phone.replace(/\D/g, '')}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContactClick('zalo', 'product_detail', product.name)}
               className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1.5 font-semibold text-sky-800 hover:bg-sky-100"
             >
               <MessageCircle className="h-3.5 w-3.5" />
