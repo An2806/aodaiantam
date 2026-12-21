@@ -1,4 +1,5 @@
 import { createAdminCrudHandlers } from '@/lib/admin-api';
+import { submitIndexNowUrls } from '@/lib/indexnow';
 
 export const { POST, PATCH, DELETE } = createAdminCrudHandlers({
   table: 'articles',
@@ -25,5 +26,12 @@ export const { POST, PATCH, DELETE } = createAdminCrudHandlers({
       return 'Tiêu đề bài viết và slug không được để trống.';
     }
     return null;
+  },
+  afterMutate: async (action, data) => {
+    const slug = typeof data?.slug === 'string' ? data.slug : '';
+    const isPublished = data?.status === 'published';
+    if (action !== 'delete' && slug && isPublished) {
+      await submitIndexNowUrls([`/bai-viet/${slug}`, '/bai-viet', '/']);
+    }
   },
 });

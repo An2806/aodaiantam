@@ -60,7 +60,7 @@ export default async function OrdersPage({
       <main className="flex-1 bg-gradient-to-b from-[#fefff5] to-white">
         <div className="mx-auto max-w-[1220px] px-5 py-10 space-y-8">
           <div className="space-y-2 print:hidden">
-            <nav className="text-xs text-[#7f856f] flex items-center gap-1.5">
+            <nav aria-label="Breadcrumb" className="text-xs text-[#7f856f] flex items-center gap-1.5">
               <Link href="/" className="hover:text-[#8c6d00]">
                 Trang chủ
               </Link>

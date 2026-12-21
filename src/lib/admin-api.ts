@@ -73,6 +73,10 @@ interface CrudHandlerOptions {
     payload: Record<string, unknown>,
     isCreate: boolean
   ) => string | null;
+  afterMutate?: (
+    action: 'create' | 'update' | 'delete',
+    data: Record<string, unknown> | null
+  ) => void | Promise<void>;
 }
 
 /**
@@ -84,6 +88,7 @@ export function createAdminCrudHandlers({
   optionalFields = [],
   allowCreate = true,
   validatePayload,
+  afterMutate,
 }: CrudHandlerOptions) {
   async function POST(request: NextRequest) {
     if (!allowCreate) {
@@ -119,6 +124,9 @@ export function createAdminCrudHandlers({
       }
       if (error) {
         return NextResponse.json({ error: formatDbError(error) }, { status: 400 });
+      }
+      if (afterMutate) {
+        void Promise.resolve(afterMutate('create', (data as Record<string, unknown>) ?? null)).catch(() => {});
       }
       return NextResponse.json({ ok: true, data, warning: warning || undefined });
     } catch {
@@ -179,6 +187,9 @@ export function createAdminCrudHandlers({
       if (error) {
         return NextResponse.json({ error: formatDbError(error) }, { status: 400 });
       }
+      if (afterMutate) {
+        void Promise.resolve(afterMutate('update', (data as Record<string, unknown>) ?? null)).catch(() => {});
+      }
       return NextResponse.json({ ok: true, data, warning: warning || undefined });
     } catch {
       return NextResponse.json({ error: 'Dữ liệu gửi lên không hợp lệ.' }, { status: 400 });
@@ -206,6 +217,9 @@ export function createAdminCrudHandlers({
     const { error } = await supabase.from(table).delete().eq('id', id);
     if (error) {
       return NextResponse.json({ error: formatDbError(error) }, { status: 400 });
+    }
+    if (afterMutate) {
+      void Promise.resolve(afterMutate('delete', { id })).catch(() => {});
     }
     return NextResponse.json({ ok: true });
   }

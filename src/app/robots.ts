@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/admin/', '/quan-tri', '/api/'],
+        disallow: ['/admin', '/admin/', '/quan-tri', '/don-hang', '/api/'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

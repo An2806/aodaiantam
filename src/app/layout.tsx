@@ -4,6 +4,7 @@ import { Be_Vietnam_Pro, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { CartProvider } from '@/components/CartProvider';
 import { AuthRecoveryRedirect } from '@/components/AuthRecoveryRedirect';
+import { WebVitalsReporter } from '@/components/WebVitalsReporter';
 import { getSiteBaseUrl } from '@/lib/seo';
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -70,9 +71,11 @@ export const metadata: Metadata = {
       'application/rss+xml': '/feed.xml',
     },
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      'hBzu0dDIhKe0LMBQQK1LaDUf-LHaoNRuP4wI8WA7obs',
+  },
   robots: {
     index: true,
     follow: true,
@@ -106,6 +109,7 @@ export default function RootLayout({
             <Script id="ga4-init" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId.replace(/'/g, '')}');`}
             </Script>
+            <WebVitalsReporter />
           </>
         )}
         <AuthRecoveryRedirect />

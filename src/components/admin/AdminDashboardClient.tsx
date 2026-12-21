@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ExternalLink,
   FileText,
+  Globe,
   LayoutDashboard,
   LogOut,
   Package,
@@ -33,6 +34,7 @@ import { FiltersTab } from '@/components/admin/FiltersTab';
 import { CouponsTab } from '@/components/admin/CouponsTab';
 import { ArticlesTab } from '@/components/admin/ArticlesTab';
 import { OrdersTab } from '@/components/admin/OrdersTab';
+import { SeoTab } from '@/components/admin/SeoTab';
 import { SettingsTab } from '@/components/admin/SettingsTab';
 
 interface AdminDashboardClientProps {
@@ -54,6 +56,7 @@ type AdminTab =
   | 'coupons'
   | 'articles'
   | 'orders'
+  | 'seo'
   | 'settings';
 
 export function AdminDashboardClient({
@@ -137,6 +140,7 @@ export function AdminDashboardClient({
       icon: <ShoppingBag className="h-4 w-4" />,
       badge: pendingBadgeCount,
     },
+    { id: 'seo', label: 'SEO & Search Console', icon: <Globe className="h-4 w-4" /> },
     { id: 'settings', label: 'Nội dung Trang chủ', icon: <Settings className="h-4 w-4" /> },
   ];
 
@@ -260,6 +264,7 @@ export function AdminDashboardClient({
               onToast={showToast}
             />
           )}
+          {activeTab === 'seo' && <SeoTab onToast={showToast} />}
           {activeTab === 'settings' && (
             <SettingsTab
               settings={settings}

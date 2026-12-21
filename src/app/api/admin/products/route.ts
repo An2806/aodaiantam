@@ -1,4 +1,5 @@
 import { createAdminCrudHandlers } from '@/lib/admin-api';
+import { submitIndexNowUrls } from '@/lib/indexnow';
 
 export const { POST, PATCH, DELETE } = createAdminCrudHandlers({
   table: 'products',
@@ -27,5 +28,12 @@ export const { POST, PATCH, DELETE } = createAdminCrudHandlers({
       return 'Giá sản phẩm không hợp lệ.';
     }
     return null;
+  },
+  afterMutate: async (action, data) => {
+    const slug = typeof data?.slug === 'string' ? data.slug : '';
+    const isActive = data?.is_active !== false;
+    if (action !== 'delete' && slug && isActive) {
+      await submitIndexNowUrls([`/san-pham/${slug}`, '/san-pham', '/']);
+    }
   },
 });
