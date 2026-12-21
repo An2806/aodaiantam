@@ -9,12 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.50.0",
     "lucide-react": "^0.511.0",
     "next": "^16.1.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
@@ -23,5 +25,11 @@
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
-  }
+  },
+  "browserslist": [
+    "defaults and supports es6-module",
+    "Chrome >= 100",
+    "Safari >= 15.4",
+    "Firefox >= 100"
+  ]
 }

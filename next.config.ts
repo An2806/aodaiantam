@@ -4,7 +4,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200],
+    imageSizes: [64, 96, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
@@ -29,7 +31,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/(admin|quan-tri|don-hang|api)(.*)",
+        source: "/(admin|quan-tri|don-hang|api|mcp)(.*)",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],

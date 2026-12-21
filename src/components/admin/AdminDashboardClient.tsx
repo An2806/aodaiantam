@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  Bot,
   ExternalLink,
   FileText,
   Globe,
@@ -36,6 +37,7 @@ import { ArticlesTab } from '@/components/admin/ArticlesTab';
 import { OrdersTab } from '@/components/admin/OrdersTab';
 import { SeoTab } from '@/components/admin/SeoTab';
 import { SettingsTab } from '@/components/admin/SettingsTab';
+import { McpTab } from '@/components/admin/McpTab';
 
 interface AdminDashboardClientProps {
   adminEmail: string;
@@ -57,6 +59,7 @@ type AdminTab =
   | 'articles'
   | 'orders'
   | 'seo'
+  | 'mcp'
   | 'settings';
 
 export function AdminDashboardClient({
@@ -141,6 +144,7 @@ export function AdminDashboardClient({
       badge: pendingBadgeCount,
     },
     { id: 'seo', label: 'SEO & Search Console', icon: <Globe className="h-4 w-4" /> },
+    { id: 'mcp', label: 'Kết nối MCP (AI)', icon: <Bot className="h-4 w-4" /> },
     { id: 'settings', label: 'Nội dung Trang chủ', icon: <Settings className="h-4 w-4" /> },
   ];
 
@@ -158,7 +162,7 @@ export function AdminDashboardClient({
               <strong className="font-serif-display text-base text-[#1f2414]">
                 Smart CMS • {settings.brand_name}
               </strong>
-              <span className="block text-[11px] text-[#7f856f]">{adminEmail}</span>
+              <span className="block text-[11px] text-[#5c614d]">{adminEmail}</span>
             </div>
           </div>
 
@@ -265,6 +269,7 @@ export function AdminDashboardClient({
             />
           )}
           {activeTab === 'seo' && <SeoTab onToast={showToast} />}
+          {activeTab === 'mcp' && <McpTab onToast={showToast} />}
           {activeTab === 'settings' && (
             <SettingsTab
               settings={settings}
