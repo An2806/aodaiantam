@@ -62,6 +62,15 @@ export function countWordsFromHtml(html: string): number {
   return plain.split(/\s+/).filter(Boolean).length;
 }
 
+export function truncateAtWordBoundary(text: string, maxLength = 155): string {
+  const clean = (text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  const sliced = clean.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[,.;:!?-]+$/, '')}…`;
+}
+
 export function escapeXml(value: string): string {
   return (value || '')
     .replace(/&/g, '&amp;')

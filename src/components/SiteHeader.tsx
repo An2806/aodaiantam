@@ -2,11 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, Menu, Search, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import type { ArticleCategory, ProductCategory, SiteSettings } from '@/types/database';
 import { useCart } from '@/components/CartProvider';
-import { CartDrawer } from '@/components/CartDrawer';
+
+const CartDrawer = dynamic(
+  () => import('@/components/CartDrawer').then((m) => m.CartDrawer),
+  { ssr: false }
+);
 
 interface SiteHeaderProps {
   settings: SiteSettings;
@@ -61,7 +66,7 @@ export function SiteHeader({
               <span className="font-serif-display text-lg font-bold text-[#1f2414]">
                 {settings.brand_name}
               </span>
-              <span className="text-[11px] font-medium text-[#7f856f]">
+              <span className="text-[11px] font-medium text-[#5c614d]">
                 {settings.brand_tagline}
               </span>
             </div>
@@ -146,6 +151,7 @@ export function SiteHeader({
 
               <Link
                 href="/don-hang"
+                rel="nofollow"
                 className="hover:text-[#8c6d00] transition whitespace-nowrap"
               >
                 Đơn Hàng
@@ -170,7 +176,7 @@ export function SiteHeader({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm áo dài, màu sắc..."
                 aria-label="Tìm kiếm sản phẩm"
-                className="w-full rounded-full border border-[#eee49b] bg-[#fefff5] pl-3.5 pr-9 py-1.5 text-xs text-[#1f2414] placeholder:text-[#7f856f] focus:border-[#8c6d00] focus:bg-white focus:outline-none transition"
+                className="w-full rounded-full border border-[#eee49b] bg-[#fefff5] pl-3.5 pr-9 py-1.5 text-xs text-[#1f2414] placeholder:text-[#5c614d] focus:border-[#8c6d00] focus:bg-white focus:outline-none transition"
               />
               <button
                 type="submit"
@@ -186,6 +192,7 @@ export function SiteHeader({
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/quan-tri"
+              rel="nofollow"
               className="hidden lg:inline-flex h-9 items-center gap-1.5 rounded-full border border-[#eee49b] bg-white px-3 text-xs font-semibold text-[#535844] hover:bg-[#fffbe0] hover:text-[#8c6d00] transition whitespace-nowrap"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-[#8c6d00]" />
@@ -294,6 +301,7 @@ export function SiteHeader({
             </Link>
             <Link
               href="/don-hang"
+              rel="nofollow"
               onClick={() => setMobileOpen(false)}
               className="block font-semibold text-[#1f2414]"
             >
@@ -308,6 +316,7 @@ export function SiteHeader({
             </Link>
             <Link
               href="/quan-tri"
+              rel="nofollow"
               onClick={() => setMobileOpen(false)}
               className="inline-flex items-center gap-1.5 font-semibold text-[#8c6d00]"
             >

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   getActiveCoupons,
   getArticleCategories,
@@ -16,18 +17,19 @@ import {
   getSiteBaseUrl,
   safeJsonLd,
   toAbsoluteUrl,
+  truncateAtWordBoundary,
 } from '@/lib/seo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCard } from '@/components/ProductCard';
 import { CouponStrip } from '@/components/CouponStrip';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = `${settings.brand_name} — ${settings.hero_title} • ${settings.hero_highlight}`;
-  const description = settings.hero_desc.slice(0, 160);
+  const description = truncateAtWordBoundary(settings.hero_desc, 155);
   const ogImage = settings.hero_image || '/images/hero-banner.jpg';
 
   return {
@@ -205,7 +207,7 @@ export default async function HomePage() {
 
               {/* Color Palette Chips */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs font-semibold text-[#7f856f] mr-1">
+                <span className="text-xs font-semibold text-[#5c614d] mr-1">
                   Bảng màu trang phục:
                 </span>
                 {previewColors.map((meta) => (
@@ -229,7 +231,7 @@ export default async function HomePage() {
                   <strong className="block text-lg font-bold text-[#1f2414]">
                     {productCategories.length}+ Chuyên Mục
                   </strong>
-                  <span className="text-xs text-[#7f856f]">
+                  <span className="text-xs text-[#5c614d]">
                     Cách tân • Truyền thống • Mẹ &amp; Bé
                   </span>
                 </div>
@@ -237,13 +239,13 @@ export default async function HomePage() {
                   <strong className="block text-lg font-bold text-[#1f2414]">
                     {configuredColors.length}+ Màu Sắc
                   </strong>
-                  <span className="text-xs text-[#7f856f]">
+                  <span className="text-xs text-[#5c614d]">
                     Hồng nhạt, trắng, vàng, đỏ đô…
                   </span>
                 </div>
                 <div>
                   <strong className="block text-lg font-bold text-[#1f2414]">S – XL</strong>
-                  <span className="text-xs text-[#7f856f]">
+                  <span className="text-xs text-[#5c614d]">
                     Giao hàng online toàn quốc
                   </span>
                 </div>
@@ -253,13 +255,17 @@ export default async function HomePage() {
             {/* Hero Image */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl border border-[#eee49b] bg-white p-2.5 shadow-[0_18px_40px_rgba(31,36,20,0.08)]">
-                <img
-                  src={settings.hero_image || '/images/hero-banner.jpg'}
-                  alt={settings.brand_name}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="aspect-[4/4.8] w-full rounded-2xl object-cover object-top"
-                />
+                <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-2xl">
+                  <Image
+                    src={settings.hero_image || '/images/hero-banner.jpg'}
+                    alt={settings.brand_name}
+                    fill
+                    preload
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-top"
+                  />
+                </div>
                 <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-[#eee49b] bg-white/95 backdrop-blur-sm p-3.5 shadow-md flex items-center gap-3">
                   <span className="h-3 w-3 rounded-full bg-emerald-500 shrink-0" />
                   <div>
@@ -307,7 +313,7 @@ export default async function HomePage() {
                 className="rounded-2xl border border-[#eee49b] bg-[#fefff5] p-5"
               >
                 <div className="text-2xl mb-2">{val.icon}</div>
-                <h3 className="font-bold text-sm text-[#1f2414]">{val.title}</h3>
+                <p className="font-bold text-sm text-[#1f2414]">{val.title}</p>
                 <p className="mt-1 text-xs text-[#535844] leading-relaxed">{val.desc}</p>
               </div>
             ))}
@@ -568,19 +574,19 @@ export default async function HomePage() {
                     href={`/bai-viet/${art.slug}`}
                     className="group overflow-hidden rounded-2xl border border-[#eee49b] bg-white flex flex-col hover:-translate-y-1 transition hover:shadow-md"
                   >
-                    <div className="aspect-[16/10] overflow-hidden bg-[#fffbe0]">
-                      <img
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#fffbe0]">
+                      <Image
                         src={art.cover_image || '/images/hero-banner.jpg'}
                         alt={art.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top transition duration-500 group-hover:scale-105"
                       />
                     </div>
                     <div className="p-5 flex-1 flex flex-col">
                       <div className="flex items-center justify-between text-[11px] font-semibold text-[#8c6d00]">
                         <span>{art.category?.name || 'Cẩm nang'}</span>
-                        <span className="text-[#7f856f]">
+                        <span className="text-[#5c614d]">
                           {art.reading_minutes} phút đọc
                         </span>
                       </div>
@@ -590,7 +596,7 @@ export default async function HomePage() {
                       <p className="mt-2 text-xs text-[#535844] line-clamp-2">
                         {art.excerpt}
                       </p>
-                      <span className="mt-auto pt-4 text-xs font-semibold text-[#7f856f]">
+                      <span className="mt-auto pt-4 text-xs font-semibold text-[#5c614d]">
                         {formatDateVN(art.published_at)} • Đọc tiếp →
                       </span>
                     </div>
@@ -629,7 +635,7 @@ export default async function HomePage() {
                     </div>
                     <div className="mt-5 pt-3 border-t border-[#eee49b]">
                       <strong className="block text-sm text-[#1f2414]">{t.name}</strong>
-                      <span className="text-xs text-[#7f856f]">{t.location}</span>
+                      <span className="text-xs text-[#5c614d]">{t.location}</span>
                     </div>
                   </article>
                 ))}

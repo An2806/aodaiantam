@@ -125,7 +125,7 @@ export function ContactFormClient({
         <h2 className="font-serif-display text-2xl font-bold text-[#1f2414]">
           Gửi Tin Nhắn Tư Vấn Chọn Mẫu &amp; Size
         </h2>
-        <p className="mt-1 text-xs text-[#7f856f]">
+        <p className="mt-1 text-xs text-[#5c614d]">
           Để lại số đo hoặc mẫu áo dài bạn đang quan tâm, shop sẽ gọi/nhắn Zalo tư vấn ngay.
         </p>
       </div>
@@ -138,10 +138,11 @@ export function ContactFormClient({
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold text-[#1f2414] mb-1">
+          <label htmlFor="contact-customer-name" className="block text-xs font-bold text-[#1f2414] mb-1">
             Họ và tên *
           </label>
           <input
+            id="contact-customer-name"
             type="text"
             required
             value={customerName}
@@ -151,10 +152,11 @@ export function ContactFormClient({
           />
         </div>
         <div>
-          <label className="block text-xs font-bold text-[#1f2414] mb-1">
+          <label htmlFor="contact-customer-phone" className="block text-xs font-bold text-[#1f2414] mb-1">
             Số điện thoại / Zalo *
           </label>
           <input
+            id="contact-customer-phone"
             type="tel"
             required
             value={customerPhone}
@@ -167,10 +169,11 @@ export function ContactFormClient({
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold text-[#1f2414] mb-1">
+          <label htmlFor="contact-interest-type" className="block text-xs font-bold text-[#1f2414] mb-1">
             Dòng sản phẩm quan tâm
           </label>
           <select
+            id="contact-interest-type"
             value={interestType}
             onChange={(e) => setInterestType(e.target.value)}
             className="w-full rounded-xl border border-[#eee49b] bg-[#fefff5] px-4 py-2.5 text-sm focus:border-[#8c6d00] focus:outline-none"
@@ -184,10 +187,11 @@ export function ContactFormClient({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold text-[#1f2414] mb-1">
+          <label htmlFor="contact-interest-color" className="block text-xs font-bold text-[#1f2414] mb-1">
             Màu sắc yêu thích
           </label>
           <select
+            id="contact-interest-color"
             value={interestColor}
             onChange={(e) => setInterestColor(e.target.value)}
             className="w-full rounded-xl border border-[#eee49b] bg-[#fefff5] px-4 py-2.5 text-sm focus:border-[#8c6d00] focus:outline-none"
@@ -203,10 +207,11 @@ export function ContactFormClient({
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-[#1f2414] mb-1">
+        <label htmlFor="contact-message" className="block text-xs font-bold text-[#1f2414] mb-1">
           Nội dung tin nhắn &amp; số đo tham khảo
         </label>
         <textarea
+          id="contact-message"
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
